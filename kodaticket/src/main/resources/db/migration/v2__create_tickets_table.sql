@@ -3,6 +3,8 @@ CREATE TABLE tickets (
     event_name VARCHAR(150) NOT NULL,
     price NUMERIC(14, 2) NOT NULL,
     available_stock INTEGER NOT NULL,
+    status VARCHAR(30) NOT NULL DEFAULT 'OPEN',
+    priority VARCHAR(30) NOT NULL,
     category_id BIGINT NOT NULL,
     CONSTRAINT pk_tickets
         PRIMARY KEY (id),

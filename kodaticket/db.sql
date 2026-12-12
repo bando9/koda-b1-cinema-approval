@@ -1,4 +1,14 @@
--- CREATE DATABASE koda_ticket;
+-- 1. Putus paksa semua koneksi aktif ke koda_ticket
+SELECT pg_terminate_backend(pid)
+FROM pg_stat_activity
+WHERE datname = 'koda_ticket'
+  AND pid <> pg_backend_pid();
 
-SELECT * FROM tickets;
+-- 2. Hapus dan buat ulang database
+DROP DATABASE IF EXISTS koda_ticket;
+CREATE DATABASE koda_ticket;
+
+-- SELECT * FROM tickets;
 SELECT * FROM categories;
+
+-- DELETE FROM flyway_schema_history WHERE version = '4';

@@ -8,14 +8,19 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.koda.kodaticket.category.models.Category;
+import com.koda.kodaticket.category.repositories.CategoryRepository;
 import com.koda.kodaticket.common.aspect.TrackExecutionTime;
 import com.koda.kodaticket.ticket.config.TicketProperties;
+import com.koda.kodaticket.ticket.enums.TicketPriority;
+import com.koda.kodaticket.ticket.enums.TicketStatus;
 import com.koda.kodaticket.ticket.exceptions.InvalidTicketRequestException;
 import com.koda.kodaticket.ticket.exceptions.TicketRuleViolationException;
 import com.koda.kodaticket.ticket.models.Ticket;
 import com.koda.kodaticket.ticket.models.TicketPage;
 import com.koda.kodaticket.ticket.repositories.TicketRepository;
 
+import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 
 @Service
@@ -25,6 +30,7 @@ public class TicketService {
     // private static final BigDecimal MIN_TICKET_PRICE = new BigDecimal("1000");
     private final TicketProperties properties;
     private final TicketRepository repository;
+    private final CategoryRepository categoryRepository;
 
     public Optional<Ticket> findByIdViaSelfInvocation(long id) {
         return this.findById(id);
@@ -65,38 +71,46 @@ public class TicketService {
     // CREATE
     @Transactional
     @TrackExecutionTime
-    public Ticket create(String eventName, BigDecimal price, int availableStock) {
+    public Ticket create(String eventName, BigDecimal price, int availableStock, TicketPriority priority,
+            long categoryId) {
 
         validatePrice(price);
 
-        Ticket ticket = new Ticket(normalizedName(eventName), price, availableStock);
+        // 3. Ambil entity Category dari database berdasarkan categoryId
+        Category category = categoryRepository.findById(categoryId)
+                .orElseThrow(() -> new EntityNotFoundException("Category not found with id: " + categoryId));
+
+        // 4. Masukkan objek category ke constructor Ticket yang baru
+        Ticket ticket = new Ticket(
+                normalizedName(eventName),
+                price,
+                availableStock,
+                TicketStatus.AVAILABLE,
+                priority,
+                category);
 
         return repository.save(ticket);
-
-        // String normalizedName = normalizedName(eventName);
-
-        // return repository.create(normalizedName, price, availableStock);
     }
 
     // UPDATE
     @TrackExecutionTime
     @Transactional
     public Optional<Ticket> update(
-            long id, String name, BigDecimal price, int availableStock) {
+            long id, String name, BigDecimal price, int availableStock, TicketStatus status, TicketPriority priority) {
         validateId(id);
         validatePrice(price);
 
         return repository.findById(id)
                 .map(ticket -> {
-                    ticket.updateDetails(normalizedName(name), price, availableStock);
+                    ticket.updateDetails(
+                            normalizedName(name),
+                            price,
+                            availableStock,
+                            status,
+                            priority,
+                            ticket.getCategory());
                     return repository.save(ticket);
                 });
-
-        // Ticket replacement = new Ticket(id, normalizedName(name), price,
-        // availableStock);
-
-        // return repository.update(replacement);
-
     }
 
     @TrackExecutionTime

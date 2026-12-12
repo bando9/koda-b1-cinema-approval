@@ -2,11 +2,20 @@ package com.koda.kodaticket.ticket.models;
 
 import java.math.BigDecimal;
 
+import com.koda.kodaticket.category.models.Category;
+import com.koda.kodaticket.ticket.enums.TicketPriority;
+import com.koda.kodaticket.ticket.enums.TicketStatus;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Digits;
@@ -45,13 +54,31 @@ public class Ticket {
     @Column(name = "availableStock", nullable = false)
     private int availableStock;
 
-    public Ticket(String eventName, BigDecimal price, int availableStock) {
-        updateDetails(eventName, price, availableStock);
+    @Enumerated(EnumType.STRING)
+    @Column(name = "status", nullable = false, length = 30)
+    private TicketStatus status = TicketStatus.AVAILABLE;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "priority", nullable = false, length = 30)
+    private TicketPriority priority;
+
+    @NotNull(message = "category is required")
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "category_id", nullable = false)
+    private Category category;
+
+    public Ticket(String eventName, BigDecimal price, int availableStock, TicketStatus status,
+            TicketPriority priority, Category category) {
+        updateDetails(eventName, price, availableStock, status, priority, category);
     }
 
-    public void updateDetails(String eventName, BigDecimal price, int avalableStock) {
+    public void updateDetails(String eventName, BigDecimal price, int availableStock, TicketStatus status,
+            TicketPriority priority, Category category) {
         this.eventName = eventName;
         this.price = price;
-        this.availableStock = avalableStock;
+        this.availableStock = availableStock;
+        this.status = status;
+        this.priority = priority;
+        this.category = category;
     }
 }

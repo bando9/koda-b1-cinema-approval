@@ -70,7 +70,7 @@ logging:
     "[com.koda.kodaticket]": INFO
 
   pattern:
-    level: "%5p [correlationId=%X{correlationId:-none}]"
+    level: "%5p [CorrelationId=%X{CorrelationId:-none}]"
 
 kodaticket:
   ticket:
