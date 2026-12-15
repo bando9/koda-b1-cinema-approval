@@ -1,0 +1,6 @@
+@baseUrl=http://localhost:9099
+
+
+### get all movies
+GET {{baseUrl}}/api/v1/movies
+Accept: application/json

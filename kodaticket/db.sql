@@ -8,7 +8,8 @@ WHERE datname = 'koda_ticket'
 DROP DATABASE IF EXISTS koda_ticket;
 CREATE DATABASE koda_ticket;
 
--- SELECT * FROM tickets;
+SELECT * FROM tickets;
 SELECT * FROM categories;
+SELECT * FROM movies;
 
 -- DELETE FROM flyway_schema_history WHERE version = '4';
