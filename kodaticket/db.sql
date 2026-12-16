@@ -11,5 +11,8 @@ CREATE DATABASE koda_ticket;
 SELECT * FROM tickets;
 SELECT * FROM categories;
 SELECT * FROM movies;
+SELECT * FROM cinemas;
+SELECT * FROM studios;
+SELECT * FROM seats;
 
 -- DELETE FROM flyway_schema_history WHERE version = '4';
