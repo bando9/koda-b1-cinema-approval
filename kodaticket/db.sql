@@ -14,5 +14,7 @@ SELECT * FROM movies;
 SELECT * FROM cinemas;
 SELECT * FROM studios;
 SELECT * FROM seats;
+SELECT * FROM showtimes;
+SELECT * FROM showtime_seats;
 
 -- DELETE FROM flyway_schema_history WHERE version = '4';
