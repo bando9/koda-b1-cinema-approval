@@ -22,7 +22,7 @@ public class FileResourceStorageTest {
         Path source = tempDirectory.resolve("source.txt");
         Path destination = tempDirectory.resolve("destination.txt");
 
-        Files.writeString(source, "KodaStore File Storage");
+        Files.writeString(source, "KodaTicket File Storage");
 
         try (
                 InputStream input = Files.newInputStream(source);
@@ -51,7 +51,7 @@ public class FileResourceStorageTest {
 
         Files.writeString(
                 source,
-                "KodaStore Built-in File Processing");
+                "KodaTicket Built-in File Processing");
 
         try (InputStream input = Files.newInputStream(source)) {
 

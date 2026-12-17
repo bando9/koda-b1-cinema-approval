@@ -70,6 +70,8 @@ logging:
   level:
     root: INFO
     "[com.koda.kodaticket]": INFO
+    "[org.hibernate.SQL]": DEBUG
+    "[org.hibernate.orm.jdbc.bind]": "OFF"
 
   pattern:
     level: "%5p [CorrelationId=%X{CorrelationId:-none}]"
@@ -84,6 +86,12 @@ kodaticket:
       console: logstash
   export:
     enabled: false
+
+  jwt:
+    issuer: "https://auth.kodaticket.test"
+    audience: "kodaticket-api"
+    ttl-minutes: ${JWT_TTL_MINUTES:15}
+    secret-base64: ${JWT_SECRET_BASE64}
 
   cors:
     allowed-origins: []

@@ -17,4 +17,9 @@ SELECT * FROM seats;
 SELECT * FROM showtimes;
 SELECT * FROM showtime_seats;
 
+SELECT * FROM app_users;
+SELECT * FROM roles;
+
+DELETE FROM app_users WHERE id = 4;
+
 -- DELETE FROM flyway_schema_history WHERE version = '4';

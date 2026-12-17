@@ -31,7 +31,7 @@ public class DevelopmentConfiguration {
     }
 
     @Bean
-    @ConditionalOnProperty(prefix = "kodastore.demo", name = "proxy-enabled", havingValue = "true")
+    @ConditionalOnProperty(prefix = "kodaticket.demo", name = "proxy-enabled", havingValue = "true")
     public ApplicationRunner proxyDemonstracion(TicketService ticketService) {
         return args -> {
             log.info("[DEMO] Is AOP Proxy: {}", AopUtils.isAopProxy(ticketService));

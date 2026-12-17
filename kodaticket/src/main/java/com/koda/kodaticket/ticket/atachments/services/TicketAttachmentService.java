@@ -57,7 +57,7 @@ public class TicketAttachmentService {
 
         try {
             stagedFile = Files.createTempFile(
-                    "kodastore-upload-",
+                    "kodaticket-upload-",
                     ".tmp");
 
             long actualSize = copyBounded(

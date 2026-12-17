@@ -14,7 +14,3 @@ GET {{baseUrl}}/actuator/health/fileStorage
 
 ### check metrics
 GET {{baseUrl}}/actuator/metrics/http.server.requests?status=404
-
-### ticket
-GET {{baseUrl}}/api/v1/tickets/1333
-Accept: application/json
