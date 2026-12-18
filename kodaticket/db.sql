@@ -19,7 +19,16 @@ SELECT * FROM showtime_seats;
 
 SELECT * FROM app_users;
 SELECT * FROM roles;
+SELECT * FROM user_roles;
 
 DELETE FROM app_users WHERE id = 4;
 
--- DELETE FROM flyway_schema_history WHERE version = '4';
+-- DELETE FROM flyway_schema_history WHERE version = '7';
+DELETE FROM flyway_schema_history WHERE version = '7' AND success = false;
+
+select * from flyway_schema_history;
+
+INSERT INTO app_users (email,password_hash)
+VALUES
+('superadmin@admin.com','$2a$12$Ll2z1aupCn/yz/V5O7dQM.LmuMLEZa49wkhmbElcZBwE0uDUgufFS');
+INSERT INTO user_roles (user_id, role_code) VALUES (14,'SUPER_ADMIN');

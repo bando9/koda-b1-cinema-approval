@@ -1,0 +1,5 @@
+INSERT INTO roles (code) VALUES
+    ('CUSTOMER'),
+    ('CINEMA_ADMIN'),
+    ('SUPER_ADMIN')
+ON CONFLICT (code) DO NOTHING;

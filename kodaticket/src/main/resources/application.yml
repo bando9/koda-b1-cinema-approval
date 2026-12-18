@@ -81,6 +81,10 @@ kodaticket:
     min-price: 1000
     max-page-size: 100
 
+    booking:
+      job-enabled: true
+      delay-ms: 15000
+
   structured:
     format:
       console: logstash

@@ -1,0 +1,2 @@
+ALTER TABLE showtime_seats 
+    ADD COLUMN version BIGINT NOT NULL DEFAULT 0;  

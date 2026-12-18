@@ -43,6 +43,6 @@ kodaticket:
 
 scalar:
   enabled: true
-  path: /api
+  path: /scalar
   page-title: KodaTicket API Documentation
   url: /v3/api-docs

@@ -18,43 +18,65 @@ import jakarta.servlet.DispatcherType;
 @EnableMethodSecurity
 @Configuration(proxyBeanMethods = false)
 public class SecurityConfiguration {
-    @Bean
-    JwtAuthenticationConverter roleConverter() {
-        var roles = new JwtGrantedAuthoritiesConverter();
-        roles.setAuthoritiesClaimName("roles");
-        roles.setAuthorityPrefix("ROLE_");
+        @Bean
+        JwtAuthenticationConverter roleConverter() {
+                var roles = new JwtGrantedAuthoritiesConverter();
+                roles.setAuthoritiesClaimName("roles");
+                roles.setAuthorityPrefix("ROLE_");
 
-        var converter = new JwtAuthenticationConverter();
-        converter.setJwtGrantedAuthoritiesConverter(roles);
-        return converter;
-    }
+                var converter = new JwtAuthenticationConverter();
+                converter.setJwtGrantedAuthoritiesConverter(roles);
+                return converter;
+        }
 
-    @Bean
-    SecurityFilterChain apiSecurity(HttpSecurity http, JwtAuthenticationConverter converter) throws Exception {
-        return http
-                .cors(withDefaults())
-                .csrf(csrf -> csrf.ignoringRequestMatchers("/api/v1/**"))
-                .sessionManagement(session -> session
-                        .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-                .authorizeHttpRequests(rules -> rules
-                        .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
-                        .requestMatchers(HttpMethod.POST,
-                                "/api/v1/auth/register",
-                                "/api/v1/auth/login")
-                        .permitAll()
-                        .requestMatchers(HttpMethod.GET,
-                                "/api/v1/products", "/api/v1/products/search",
-                                "/api/v1/products/{id:[0-9]+}",
-                                "/api/v1/products/by-category/{id:[0-9]+}",
-                                "/api/v1/products/catalog")
-                        .permitAll()
-                        .requestMatchers(HttpMethod.GET, "/api/v1/auth/me").authenticated()
-                        .anyRequest().denyAll())
-                .exceptionHandling(errors -> errors
-                        .authenticationEntryPoint(new BearerTokenAuthenticationEntryPoint()))
-                .oauth2ResourceServer(resource -> resource
-                        .jwt(jwt -> jwt.jwtAuthenticationConverter(converter)))
-                .build();
+        @Bean
+        SecurityFilterChain apiSecurity(HttpSecurity http, JwtAuthenticationConverter converter) throws Exception {
+                return http
+                                .cors(withDefaults())
+                                .csrf(csrf -> csrf.ignoringRequestMatchers("/api/v1/**"))
+                                .sessionManagement(session -> session
+                                                .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                                .authorizeHttpRequests(rules -> rules
+                                                .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
+                                                .requestMatchers(HttpMethod.POST,
+                                                                "/api/v1/auth/register",
+                                                                "/api/v1/auth/login")
+                                                .permitAll()
+                                                .requestMatchers("/scalar/**", "/v3/api-docs/**",
+                                                                "/swagger-ui/**")
+                                                .permitAll()
+                                                .requestMatchers(HttpMethod.GET,
+                                                                "/api/v1/movies/**", "/api/v1/cinemas/**",
+                                                                "/api/v1/studios/**",
+                                                                "/api/v1/showtimes/**")
+                                                .hasAnyRole("CUSTOMER", "CINEMA_ADMIN", "SUPER_ADMIN")
+                                                .requestMatchers(HttpMethod.POST,
+                                                                "/api/v1/movies/**",
+                                                                "/api/v1/cinemas/**",
+                                                                "/api/v1/studios/**",
+                                                                "/api/v1/showtimes/**")
+                                                .hasAnyRole("CINEMA_ADMIN", "SUPER_ADMIN")
+                                                .requestMatchers(HttpMethod.PUT,
+                                                                "/api/v1/movies/**",
+                                                                "/api/v1/cinemas/**",
+                                                                "/api/v1/studios/**",
+                                                                "/api/v1/showtimes/**")
+                                                .hasAnyRole("CINEMA_ADMIN", "SUPER_ADMIN")
 
-    }
+                                                .requestMatchers(HttpMethod.DELETE,
+                                                                "/api/v1/movies/**",
+                                                                "/api/v1/cinemas/**",
+                                                                "/api/v1/studios/**",
+                                                                "/api/v1/showtimes/**")
+                                                .hasRole("SUPER_ADMIN").requestMatchers("/api/v1/bookings/**")
+                                                .hasAnyRole("CUSTOMER", "CINEMA_ADMIN", "SUPER_ADMIN")
+                                                .requestMatchers(HttpMethod.GET, "/api/v1/auth/me").authenticated()
+                                                .anyRequest().denyAll())
+                                .exceptionHandling(errors -> errors
+                                                .authenticationEntryPoint(new BearerTokenAuthenticationEntryPoint()))
+                                .oauth2ResourceServer(resource -> resource
+                                                .jwt(jwt -> jwt.jwtAuthenticationConverter(converter)))
+                                .build();
+
+        }
 }
