@@ -5,8 +5,10 @@ import java.time.Duration;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
+import java.util.Locale;
 import java.util.UUID;
 
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Isolation;
@@ -17,6 +19,7 @@ import com.koda.kodaticket.auth.models.AppUser;
 import com.koda.kodaticket.auth.repositories.AppUserRepository;
 import com.koda.kodaticket.booking.dtos.BookingRequest;
 import com.koda.kodaticket.booking.dtos.BookingResponse;
+import com.koda.kodaticket.booking.events.BookingHeld;
 import com.koda.kodaticket.booking.models.Booking;
 import com.koda.kodaticket.booking.models.BookingItem;
 import com.koda.kodaticket.booking.repositories.BookingRepository;
@@ -34,7 +37,7 @@ import lombok.RequiredArgsConstructor;
 @PreAuthorize("hasRole('CUSTOMER')")
 public class BookingService {
     private static final Duration HOLD_TIME = Duration.ofMinutes(10);
-
+    private final ApplicationEventPublisher publisher;
     private final CurrentAccount currentAccount;
     private final ShowtimeRepository showtimeRepository;
     private final ShowtimeSeatService showtimeSeatService;
@@ -63,6 +66,11 @@ public class BookingService {
         }
 
         Booking saved = bookingRepository.save(booking);
+
+        String eventId = "EVT-" + UUID.randomUUID().toString().toUpperCase(Locale.ROOT);
+        var event = new BookingHeld(eventId, saved.getId(), ownerId);
+        publisher.publishEvent(event);
+
         return BookingResponse.from(saved);
     };
 
