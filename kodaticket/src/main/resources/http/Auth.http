@@ -1,5 +1,7 @@
 @api = http://localhost:9099/api/v1
 
+@email=test@test.test
+@password=Test#12345
 
 ### 03 • Prediksi 201, catat id dan roles, lalu ulangi satu kali untuk 409
 # @name daftar
@@ -7,8 +9,8 @@ POST {{api}}/auth/register
 Content-Type: application/json
 
 {
-  "email": "admin1@gmail.com",
-  "password": "@appDEV1234!!!!!!!"
+  "email": "{{{{email}}}}",
+  "password": "{{{{password}}}}"
 }
 
 
@@ -17,11 +19,13 @@ POST {{api}}/auth/login
 Content-Type: application/json
 
 {
-  "email": "admin1@gmail.com",
-  "password": "@appDEV1234!!!!!!!"
+  "email": "{{email}}",
+  "password": "{{password}}"
 }
 
 ### Get me
 GET {{api}}/auth/me
 Content-Type: application/json
-Authorization: Bearer eyJraWQiOiIwWmNRUzdBZEpta0NWZVU2N0REV2w0VVBCVGgzaGthRTZQcmkzMERhWk9ZIiwidHlwIjoiSldUIiwiYWxnIjoiSFMyNTYifQ.eyJpc3MiOiJodHRwczovL2F1dGgua29kYXRpY2tldC50ZXN0Iiwic3ViIjoiMSIsImF1ZCI6ImtvZGF0aWNrZXQtYXBpIiwiZXhwIjoxNzk3NTAxNDk2LCJpYXQiOjE3OTc1MDA1OTYsInJvbGVzIjpbIkNVU1RPTUVSIl19.b7hzcd4Ye5ArPQUna8vIjjEIrEvrH1DXaAIbhSigcy8
+Authorization: Bearer eyJraWQiOiIwWmNRUzdBZEpta0NWZVU2N0REV2w0VVBCVGgzaGthRTZQcmkzMERhWk9ZIiwidHlwIjoiSldUIiwiYWxnIjoiSFMyNTYifQ.eyJpc3MiOiJodHRwczovL2F1dGgua29kYXRpY2tldC50ZXN0Iiwic3ViIjoiMTUiLCJhdWQiOiJrb2RhdGlja2V0LWFwaSIsImV4cCI6MTc5ODAxMTQ1MiwiaWF0IjoxNzk4MDEwNTUyLCJyb2xlcyI6WyJDVVNUT01FUiJdfQ.TEBxXs1cIOCaKwjE3eF_SgirdXFg97ykEOHmuTU1Ek4
+
+

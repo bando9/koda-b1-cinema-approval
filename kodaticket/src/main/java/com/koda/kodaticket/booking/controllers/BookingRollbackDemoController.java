@@ -20,7 +20,7 @@ import lombok.RequiredArgsConstructor;
 @Profile("dev")
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/api/v1/")
+@RequestMapping("/api/v1/bookings")
 public class BookingRollbackDemoController {
     private final NotificationClient client;
 

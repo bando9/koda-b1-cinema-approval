@@ -1,5 +1,7 @@
 package com.koda.kodaticket.notification.repositories;
 
+import java.util.List;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
@@ -11,6 +13,12 @@ import com.koda.kodaticket.notification.enums.NotificationState;
 import com.koda.kodaticket.notification.models.BookingNotification;
 
 public interface BookingNotificationRepository extends JpaRepository<BookingNotification, Long> {
+
+    @Transactional(readOnly = true)
+    List<BookingNotification> findTop10ByStatusAndIdGreaterThanOrderByIdAsc(
+            NotificationState status,
+            long afterId);
+
     @Transactional(propagation = Propagation.REQUIRES_NEW)
     @Modifying
     @Query("""
