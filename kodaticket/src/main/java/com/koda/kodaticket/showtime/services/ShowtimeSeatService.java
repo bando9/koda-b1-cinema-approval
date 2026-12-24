@@ -39,4 +39,18 @@ public class ShowtimeSeatService {
 
         return lockedSeats;
     }
+
+    @Transactional(propagation = Propagation.MANDATORY)
+    public void releaseSeats(Long showtimeId, List<Long> showtimeSeatIds) {
+        if (showtimeSeatIds.isEmpty()) {
+            return;
+        }
+
+        List<ShowtimeSeat> lockedSeats = repository.findAllForUpdate(showtimeId, showtimeSeatIds);
+        for (ShowtimeSeat seat : lockedSeats) {
+            if (seat.getStatus() == ShowtimeSeatStatus.HELD) {
+                seat.updateStatus(ShowtimeSeatStatus.AVAILABLE);
+            }
+        }
+    }
 }

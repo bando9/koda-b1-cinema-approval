@@ -1,6 +1,7 @@
 package com.koda.kodaticket.booking.models;
 
 import java.math.BigDecimal;
+import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
@@ -73,7 +74,7 @@ public class Booking {
         this.showtime = showtime;
         this.bookingCode = bookingCode;
         this.totalAmount = totalAmount;
-        this.status = BookingStatus.PENDING;
+        this.status = BookingStatus.HELD;
         this.expiresAt = expiresAt;
         Instant now = Instant.now();
         this.createdAt = now;
@@ -91,7 +92,32 @@ public class Booking {
     }
 
     public boolean isExpired(Instant now) {
-        return this.status == BookingStatus.PENDING && !this.expiresAt.isAfter(now);
+        return this.status == BookingStatus.HELD && !this.expiresAt.isAfter(now);
+    }
+
+    public boolean expireIfDue(Instant now) {
+        if (status != BookingStatus.HELD || expiresAt.isAfter(now)) {
+            return false;
+        }
+        status = BookingStatus.EXPIRED;
+        return true;
+    }
+
+    public boolean isActiveAt(Instant now) {
+        return status == BookingStatus.HELD
+                && expiresAt.isAfter(now);
+    }
+
+    public void extend(Duration duration, Instant now) {
+        if (!isActiveAt(now)) {
+            throw new IllegalStateException("The booking is no longer active.");
+        }
+
+        if (duration.isNegative() || duration.isZero()) {
+            throw new IllegalArgumentException(
+                    "The additional duration must be positive");
+        }
+        expiresAt = expiresAt.plus(duration);
     }
 
 }

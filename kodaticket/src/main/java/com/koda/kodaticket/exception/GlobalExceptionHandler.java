@@ -16,6 +16,8 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import org.springframework.web.multipart.support.MissingServletRequestPartException;
 
+import com.koda.kodaticket.booking.exception.BookingNotFoundException;
+import com.koda.kodaticket.booking.exception.ExtensionConflictException;
 import com.koda.kodaticket.common.filter.CorrelationIdFilter;
 import com.koda.kodaticket.storage.exceptions.AttachmentException;
 import com.koda.kodaticket.ticket.exceptions.InvalidTicketRequestException;
@@ -128,5 +130,16 @@ public class GlobalExceptionHandler {
                                                 MediaType.APPLICATION_PROBLEM_JSON)
 
                                 .body(detail);
+        }
+
+        // Approved Status
+        @ExceptionHandler(ExtensionConflictException.class)
+        public ResponseEntity<ProblemDetail> handlerExtensionConflict(ExtensionConflictException e) {
+                return problem(HttpStatus.CONFLICT, e.getMessage());
+        }
+
+        @ExceptionHandler(BookingNotFoundException.class)
+        public ResponseEntity<ProblemDetail> handlerExtensionNotFound(BookingNotFoundException e) {
+                return problem(HttpStatus.NOT_FOUND, e.getMessage());
         }
 }

@@ -25,7 +25,7 @@ public class BookingExpiryJob {
     @Scheduled(fixedDelayString = "${kodaticket.booking.delay-ms:15000}")
     public void runBulk() {
         var ids = bookingRepository.findDueIds(
-                BookingStatus.PENDING, Instant.now(), PageRequest.of(0, 50));
+                BookingStatus.HELD, Instant.now(), PageRequest.of(0, 50));
 
         for (long id : ids) {
             try {
